@@ -4,7 +4,7 @@ First, the XPC plugin needs to be installed in X-Plane. Once the plugin is insta
 
 The second thing you need to do is write some code to interact with X-Plane. X-Plane Connect is a toolbox to help researchers use X-Plane. On their own, the XPC clients don't do much of anything.
 
-# Installing the plugin
+## Installing the plugin
 
 ### Windows & Mac
 Windows and Mac binaries for the XPC plugin are included in this repository. Thus, for Windows or Mac, installing the plugin is simply a matter of copying a few files. The plugin binaries are located in `[XPlaneConnect Repository]\xpcPlugin\XPlaneConnect`. Copy this entire folder to the `[X-Plane Path]\Resources\plugins` folder.
@@ -16,5 +16,5 @@ We do not currently have a build environment set up for Linux, however we will b
 
 If you want to use the plugin under Linux but aren't comfortable compiling it yourself, you can also open an issue in the issue tracker requesting Linux support. Knowing that there are users out there who actively want to run XPC on Linux is likely to expedite the process of adding full Linux support to the project.
 
-# Using the Client
+## Using the Client
 XPC includes several clients written in various languages. Currently, the official repository includes C and MATLAB clients, with Java and Python clients under active development. Clients are located in folders named for their respective languages. For example, The C client can be found in the `[XPlaneConnect Repository]\C` folder. Under each client folder, you will find both the client code and an example folder with a short program demonstrating the correct use of each language's client.

@@ -17,26 +17,25 @@ Error Code|Exception|Description
 #### Example
 ##### C
 ```c
+#include "xplaneConnect.h"
 readfd = openUDP(49055, IP, PORT); //Open socket for receiving
 sendfd = openUDP(49077, IP, PORT); //Open socket for sending
-
 // Use sockets
-
 closeUDP(readfd);
 closeUDP(sendfd);
 ```
 
 ##### MATLAB
 ```matlab
+import XPlaneConnect.*;
 Socket = openUDP(49005);
-
 % Use socket
-
 closeUDP(Socket);
 ```
 
 ##### Java
 ````java
+import gov.nasa.xpc.XPlaneConnect;
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     // Use socket

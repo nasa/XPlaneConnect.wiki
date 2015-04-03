@@ -1,0 +1,40 @@
+Pauses or un-pauses the physics simulation engine in X-Plane.
+
+#### Syntax
+Language | Signature
+---------|-----------
+C|`short pauseSim(struct xpcSocket recfd, short pause)`
+MATLAB|`function status = pauseSim( pause, varargin )`
+Java|`public void pauseSim(boolean pause)`
+Python|`pauseSim(pause)`
+
+#### Exceptions
+Error Code|Exception|Description 
+----------|---------|-----------
+1|IOException|The client is unable to send the command
+
+#### Example
+##### C
+```c
+#include "xplaneConnect.h"
+sendfd = openUDP(49077, IP, PORT);
+pauseSim(sendfd, 1); // Pause simulation
+pauseSim(sendfd, 0); // Un-pause simulation
+closeUDP(sendfd);
+```
+
+##### MATLAB
+```matlab
+import XPlaneConnect.*;
+status = pauseSim(1); // Pause simulation
+status = pauseSim(0); // Un-pause simulation
+```
+
+##### Java
+````java
+try(XPlaneConnect xpc = new XPlaneConnect())
+{
+    xpc.pauseSim(true); // Pause simulation
+    xpc.pauseSim(false); // Un-pause simulation
+}
+````

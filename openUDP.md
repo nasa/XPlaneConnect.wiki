@@ -16,7 +16,7 @@ Error Code|Exception|Description
 
 #### Example
 ##### C
-```
+```c
 readfd = openUDP(49055, IP, PORT); //Open socket for receiving
 sendfd = openUDP(49077, IP, PORT); //Open socket for sending
 
@@ -27,7 +27,7 @@ closeUDP(sendfd);
 ```
 
 ##### MATLAB
-```
+```matlab
 Socket = openUDP(49005);
 
 // Use socket
@@ -36,7 +36,7 @@ closeUDP(Socket);
 ```
 
 ##### Java
-````
+````java
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     // Use socket

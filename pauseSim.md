@@ -8,12 +8,15 @@ MATLAB|`function status = pauseSim( pause, varargin )`
 Java|`public void pauseSim(boolean pause)`
 Python|`pauseSim(pause)`
 
+##### Parameters
+pause (boolean): `true` (or `1`) to pause the simulation; `false` (or `0`) to resume.
+
 #### Exceptions
 Error Code|Exception|Description 
 ----------|---------|-----------
 1|IOException|The client is unable to send the command
 
-#### Example
+#### Examples
 ##### C
 ```c
 #include "xplaneConnect.h"

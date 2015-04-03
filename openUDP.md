@@ -11,8 +11,8 @@ Python|N/A
 #### Exceptions
 Error Code|Exception|Description 
 ----------|---------|-----------
-|SocketException|The incoming port could not be bound
-|UnknownHostException|The specified X-Plane host could not be resolved
+-|SocketException|The incoming port could not be bound
+-|UnknownHostException|The specified X-Plane host could not be resolved
 
 #### Example
 ##### C

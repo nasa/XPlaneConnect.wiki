@@ -30,7 +30,7 @@ closeUDP(sendfd);
 ```matlab
 Socket = openUDP(49005);
 
-// Use socket
+% Use socket
 
 closeUDP(Socket);
 ```

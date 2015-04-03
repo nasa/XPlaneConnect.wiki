@@ -5,7 +5,7 @@ The X-Plane Communications Toolbox (XPC) is an open source research tool used to
 This wiki aims to provide complete documentation and examples of how to use the XPC toolbox. This wiki is still very much a work in progress. If there is a section that you feel needs work, please open an issue describing what you would like to see.
 
 # Table of Contents
-## Getting Started
+## [[Getting Started|Getting-Started]]
 Introduces the features of X-Plane Connect to new users and provides guidance on how to use the rest of this wiki.
 
 ## XPC Reference

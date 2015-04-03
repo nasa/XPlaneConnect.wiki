@@ -17,6 +17,10 @@ IP (MATLAB): The hostname of the X-Plane server
 
 port (MATLAB): The port on which the X-Plane server is listening
 
+#### Remarks
+
+The `pauseSim` command varies from the built-in pause functionality of X-Plane. `pauseSim` only pauses the physics simulation, without affecting the rest of the X-Plane interface. This means that all planes will freeze in place, but many other functions of the simulator will still function. For example, it is still possible to raise or lower the landing gear while "paused".
+
 #### Exceptions
 Error Code|Exception|Description 
 ----------|---------|-----------

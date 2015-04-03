@@ -9,16 +9,17 @@ Java|`XPlaneConnect(int port, String xplaneHost, int xplanePort, int timeout)`
 Python|N/A
 
 ##### Parameters
-port/port_number: The port on which the client wants to receive data.
+`port`/`port_number`: The port on which the client wants to receive data.
 
-xpIP/xplaneHost (C, Java): The hostname of the X-Plane server.
+`xpIP`/`xplaneHost` (C, Java): The hostname of the X-Plane server.
 
-xpPort/xplanePort (C, Java): The port on which the XPC plugin is listening.
+`xpPort`/`xplanePort` (C, Java): The port on which the XPC plugin is listening.
 
-timeout (Java): The period (in milliseconds) after which read attempts will fail.
+`timeout` (Java): The period (in milliseconds) after which read attempts will fail.
 
 ##### Return value
 C & MATLAB: A structure describing an opened socket.
+
 Java & Python: An initialized instance of the client.
 
 #### Exceptions

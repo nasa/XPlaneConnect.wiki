@@ -32,6 +32,7 @@ status = pauseSim(0); // Un-pause simulation
 
 ##### Java
 ````java
+import gov.nasa.xpc.XPlaneConnect;
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     xpc.pauseSim(true); // Pause simulation

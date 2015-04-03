@@ -9,7 +9,10 @@ Java|`public void pauseSim(boolean pause)`
 Python|`pauseSim(pause)`
 
 ##### Parameters
-pause (boolean): `true` (or `1`) to pause the simulation; `false` (or `0`) to resume.
+xpcSocket (C): The socket used to send the command.
+pause: `true` (or `1`) to pause the simulation; `false` (or `0`) to resume.
+IP (MATLAB): The hostname of the X-Plane server
+port (MATLAB): The port on which the X-Plane server is listening
 
 #### Exceptions
 Error Code|Exception|Description 

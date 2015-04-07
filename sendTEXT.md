@@ -13,9 +13,9 @@ sendfd(C): The socket used to send the command.
 
 msg: The string to display on the screen
 
-x: The distance in pixels from the left edge of the screen to display the message.
+x: The distance in pixels from the left edge of the screen to display the message. A negative value indicates that the default horizontal position should be used.
 
-y: The distance in pixels from the bottom edge of the screen to display the message.
+y: The distance in pixels from the bottom edge of the screen to display the message. A negative value indicates that the default vertical position should be used.
 
 IP (MATLAB): The hostname of the X-Plane server
 

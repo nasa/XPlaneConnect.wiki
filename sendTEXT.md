@@ -35,14 +35,16 @@ Error Code|Exception|Description
 ```c
 #include "xplaneConnect.h"
 sendfd = openUDP(49077, IP, PORT);
-sendTEXT(sendfd, "Hello from C", -1, -1); // Display 'Hello from C' at the default location
+// Display 'Hello from C' at the default location
+sendTEXT(sendfd, "Hello from C", -1, -1);
 closeUDP(sendfd);
 ```
 
 ##### MATLAB
 ```matlab
 import XPlaneConnect.*;
-% Display 'Hello from MATLAB' 100 pixels from the left and bottom edges of the screen
+% Display 'Hello from MATLAB' 100 pixels from the
+% left and bottom edges of the screen
 status = sendTEXT('Hello from MATLAB', 100, 100);
 ```
 
@@ -51,7 +53,8 @@ status = sendTEXT('Hello from MATLAB', 100, 100);
 import gov.nasa.xpc.XPlaneConnect;
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
-    // Display 'Hello from Java' 100 pixels from the left edge of the screen and at the default height
+    // Display 'Hello from Java' 100 pixels from the left
+    // edge of the screen and at the default height
     xpc.sendTEXT("Hello from Java", 100, -1);
 }
 ````

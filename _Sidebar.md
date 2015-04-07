@@ -14,5 +14,6 @@
 * [[sendDREF]]
 * [[sendPOSI]]
 * [[sendSTRU]]
+* [[sendTEXT]]
 
 [[XPC Developer Information]]

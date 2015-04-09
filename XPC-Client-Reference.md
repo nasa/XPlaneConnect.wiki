@@ -13,4 +13,5 @@ The following functions are available on all clients except where otherwise note
 * [[sendPOSI]]
 * [[sendSTRU]] (MATLAB)
 * [[sendTEXT]]
+* [[sendWYPT]]
 * [[setConn]]

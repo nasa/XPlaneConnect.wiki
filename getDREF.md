@@ -1,0 +1,69 @@
+Gets the value of an X-Plane dataref.
+
+#### Syntax
+Language | Signature
+---------|-----------
+C        |`int getDREF(XPCSocket sock, const char* dref, float values[], int* size);`
+MATLAB   |N/A
+Java     |`float[] getDREF(String dref)`
+Python   |`getDREF(dref)`
+
+##### Parameters
+`sock` (C): The socket used to send the command.
+
+`msg`: The string to display on the screen
+
+`dref`: The name of the dataref to get.
+
+`values` (C): An array in which to store the result.
+
+`size` (C): The allocated size of `values`. When `getDREF` returns, this parameter will be set to the number of items actually written to `values`, which will be less than or equal to the initial value of `size`.
+
+returns (C): A negative value if an error occurs, otherwise 0.
+
+returns: An array representing the dataref value. 
+
+#### Remarks
+
+The MATLAB client does not have a `getDREF` command. Instead, [[getDREFs]] can be called with a single string value.
+
+#### Exceptions
+C Error Code|Java Exception|Python Error|Description 
+------------|--------------|------------|-----------
+-1|IOException||The client is unable to send the command
+-2|IOException||The client is unable to read the response
+
+#### Examples
+##### C
+```c
+#include "xplaneConnect.h"
+
+XPCSocket sock = aopenUDP("127.0.0.1", 49007);
+
+// Get the status of the gear handle
+char* dref = "sim/cockpit/switches/gear_handle_status";
+float value = 0.0F;
+int size = 1;
+if(getDREF(sock, dref, &value, &size) < 0)
+{
+    printf("And error occured.");
+}
+else
+{
+    printf("The gear handle status is %f.", value);
+}
+
+closeUDP(sock);
+```
+
+##### Java
+````java
+import gov.nasa.xpc.XPlaneConnect;
+try(XPlaneConnect xpc = new XPlaneConnect())
+{
+    String dref = "sim/cockpit/switches/gear_handle_status";
+    float[] value = xpc.getDREF(dref);
+    System.out.print("The gear handle status is ");
+    System.out.println(value[0]);
+}
+````

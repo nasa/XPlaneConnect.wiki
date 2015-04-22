@@ -26,7 +26,11 @@ returns (C): A negative value if an error occurs, otherwise 0.
 returns: An array representing the dataref value. 
 
 #### Remarks
-
+Dataref names and their associated data types can be found on the
+[XPSDK wiki](http://www.xsquawkbox.net/xpsdk/docs/DataRefs.html). The size of
+`value` should match the size given on that page. XPC currently sends all values
+as floats regardless of the type described on the wiki. This doesn't cause any
+data loss for most datarefs.
 
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
@@ -58,6 +62,7 @@ else
 
 closeUDP(sock);
 ```
+
 #### MATLAB
 ```matlab
 import XPlaneConnect.*

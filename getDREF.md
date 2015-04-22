@@ -3,7 +3,7 @@ Gets the value of an X-Plane dataref.
 #### Syntax
 Language | Signature
 ---------|-----------
-C        |`int getDREF(XPCSocket sock, const char* dref, float values[], int* size);`
+C        |`int getDREF(XPCSocket sock, const char* dref, float values[], int* size)`
 MATLAB   |N/A
 Java     |`float[] getDREF(String dref)`
 Python   |`getDREF(dref)`
@@ -24,8 +24,13 @@ returns (C): A negative value if an error occurs, otherwise 0.
 returns: An array representing the dataref value. 
 
 #### Remarks
-
 The MATLAB client does not have a `getDREF` command. Instead, [[getDREFs]] can be called with a single string value.
+
+Dataref names and their associated data types can be found on the
+[XPSDK wiki](http://www.xsquawkbox.net/xpsdk/docs/DataRefs.html). The size of
+`value` should match the size given on that page. XPC currently sends all values
+as floats regardless of the type described on the wiki. This doesn't cause any
+data loss for most datarefs.
 
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
@@ -57,7 +62,7 @@ closeUDP(sock);
 ```
 
 ##### Java
-````java
+```java
 import gov.nasa.xpc.XPlaneConnect;
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
@@ -66,4 +71,4 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     System.out.print("The gear handle status is ");
     System.out.println(value[0]);
 }
-````
+```

@@ -18,6 +18,7 @@ This page attempts to exhaustively enumerate all changes from [Version 0.1](http
  - **Only one socket is now needed by the client. As a result, several functions that previously took two `xpcSockets` now only need one.**
  - **The unused `open` field has been removed from `xpcSocket`.**
  - The `xpcSocket` structure has been typedefed to `XPCSocket` to remove the need to use the `struct` keyword everywhere. The `xpcSocket` name has been retained in the struct namespace, so the structure can be refered to by either `struct xpcSocket` or `XPCSocket`.
+ - The `readUDP` and `sendUDP` function have been removed from the header since they are intended only to be used internally by the client.
  - The signature of several functions in the C client have been modified to better match their counterparts in MATLAB and Java.
   - Added `aopenUDP` function that automatically opens the socket using an OS selected port.
   - `readUDP` now takes a `len` argument that specifies the size of the read buffer. Previously it was assumed that the read buffer was 5000 bytes long. This change should not affect most users since `readUDP` is primarily used internally by other client functions.
@@ -43,9 +44,8 @@ This page attempts to exhaustively enumerate all changes from [Version 0.1](http
  - **Removed return values from several functions where they did not convey useful information.**
  - **Renamed `requestDREF` and `sendDREF` to `getDREFs` and `setDREF` respectively.**
  - **`IP` and `port` arguments have been replaced with a single `socket` argument that can be passed the resulting socket from a call to `openUDP`.**
- - 
 
 ### Changes to the Java Client
- - The order of arguments to the `XPlaneConnect` constructor have been changed to match the `openUDP` function in other clients.
+ - **The order of arguments to the `XPlaneConnect` constructor have been changed to match the `openUDP` function in other clients.**
  - Added `selectDATA` and `readDATA` commands.
  

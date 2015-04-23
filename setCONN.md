@@ -17,7 +17,12 @@ returns (C): A negative value if an error occurs, otherwise 0.
 
 #### Remarks
 
-This function exists primarily for backwards compatibility with old versions of the toolbox that always started out with the plugin sending data to the client on port 49055. In the current version, calling this function is nearly identical in effect to closing the existing client and reopening a new client using the new port. The only functional difference is that the plugin will recognize the client as a single continuous connection if `setCONN` is used.
+This function exists primarily for backwards compatibility with old versions of
+the toolbox that always started out with the plugin sending data to the client
+on port 49055. In the current version, calling this function is nearly identical
+in effect to closing the existing client and reopening a new client using the new
+port. The only functional difference is that the plugin will recognize the client
+as a single continuous connection if `setCONN` is used.
 
 
 #### Exceptions
@@ -39,6 +44,7 @@ sock.setCONN(49008);
 
 closeUDP(sock);
 ```
+
 #### MATLAB
 ```matlab
 import XPlaneConnect.*
@@ -55,7 +61,8 @@ closeUDP(socket);
 ##### Java
 ```java
 import gov.nasa.xpc.XPlaneConnect;
-// Open a socket using default settings.
+
+// Open a connection using the default port.
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     // Change port to 49008

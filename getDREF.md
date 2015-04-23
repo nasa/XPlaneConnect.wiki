@@ -17,11 +17,14 @@ Python   |`getDREF(dref)`
 
 `values` (C): An array in which to store the result.
 
-`size` (C): The allocated size of `values`. When `getDREF` returns, this parameter will be set to the number of items actually written to `values`, which will be less than or equal to the initial value of `size`.
+`size` (C): The allocated size of `values`. When `getDREF` returns, this
+parameter will be set to the number of items actually written to `values`, which
+will be less than or equal to the initial value of `size`.
 
-returns (C): A negative value if an error occurs, otherwise 0.
+##### Return value
+C: A negative value if an error occurs, otherwise 0.
 
-returns: An array representing the dataref value. 
+All others: An array representing the dataref value. 
 
 #### Remarks
 The MATLAB client does not have a `getDREF` command. Instead, [[getDREFs]] can be called with a single string value.

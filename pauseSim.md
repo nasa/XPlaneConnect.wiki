@@ -3,49 +3,59 @@ Pauses or un-pauses the physics simulation engine in X-Plane.
 #### Syntax
 Language | Signature
 ---------|-----------
-C|`short pauseSim(struct xpcSocket recfd, short pause)`
-MATLAB|`function status = pauseSim( pause, varargin )`
-Java|`public void pauseSim(boolean pause)`
-Python|`pauseSim(pause)`
+C        |`int pauseSim(XPCSocket sock, char pause)`
+MATLAB   |`pauseSim( pause, socket )`
+Java     |`void pauseSim(boolean pause)`
+Python   |`pauseSim(pause)`
 
 ##### Parameters
-xpcSocket (C): The socket used to send the command.
+sock (C): The socket used to send the command.
 
 pause: `true` (or `1`) to pause the simulation; `false` (or `0`) to resume.
 
-IP (MATLAB): The hostname of the X-Plane server
+`socket` (MATLAB): An optional reference to a socket opened with `openUDP` that
+should be used to send the command.
 
-port (MATLAB): The port on which the X-Plane server is listening
+##### Return value
+C: A negative value if an error occurs, otherwise 0.
 
 #### Remarks
 
-The `pauseSim` command varies from the built-in pause functionality of X-Plane. `pauseSim` only pauses the physics simulation, without affecting the rest of the X-Plane interface. This means that all planes will freeze in place, but many other functions of the simulator will still function. For example, it is still possible to raise or lower the landing gear while "paused".
+The `pauseSim` command varies from the built-in pause functionality of X-Plane.
+`pauseSim` only pauses the physics simulation, without affecting the rest of the
+X-Plane interface. This means that all planes will freeze in place, but many
+other functions of the simulator will still function. For example, it is still
+possible to raise or lower the landing gear while "paused".
 
 #### Exceptions
 Error Code|Exception|Description 
 ----------|---------|-----------
-1|IOException|The client is unable to send the command
+-1|IOException||The client is unable to send the command
 
 #### Examples
 ##### C
 ```c
 #include "xplaneConnect.h"
-sendfd = openUDP(49077, IP, PORT);
-pauseSim(sendfd, 1); // Pause simulation
-pauseSim(sendfd, 0); // Un-pause simulation
-closeUDP(sendfd);
+
+sock = aopenUDP("127.0.0.1", 49007);
+pauseSim(sock, 1); // Pause simulation
+pauseSim(sock, 0); // Un-pause simulation
+
+closeUDP(sock);
 ```
 
 ##### MATLAB
 ```matlab
 import XPlaneConnect.*;
-status = pauseSim(1); // Pause simulation
-status = pauseSim(0); // Un-pause simulation
+
+pauseSim(1); // Pause simulation
+pauseSim(0); // Un-pause simulation
 ```
 
 ##### Java
 ````java
 import gov.nasa.xpc.XPlaneConnect;
+
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     xpc.pauseSim(true); // Pause simulation

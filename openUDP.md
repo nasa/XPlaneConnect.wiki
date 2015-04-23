@@ -1,19 +1,33 @@
-Opens a new UDP socket, binding the incoming port and storing the outgoing host and port. For object oriented clients, calling the constructor is equivalent to calling `openUDP`.
+Sets up a new connection to an X-Plane Connect plugin running in X-Plane. In
+object oriented languages (currently Java and Python), the constructor for the
+client object takes the place of this function.
+
+In C, the `aopenUDP` function drops the `port` parameter and automatically
+selects the port isntead. It is otherwise identical to this function.
+
+In Java, Several overloads of the constructor are available. Only the most
+detailed version is represented here.
 
 #### Syntax
 Language | Signature
 ---------|-----------
-C|`struct xpcSocket openUDP(unsigned short port_number, const char *xpIP, unsigned short xpPort)`
-MATLAB|`function [socket] = openUDP(port, varargin)`
-Java|`XPlaneConnect(int port, String xplaneHost, int xplanePort, int timeout)`
-Python|N/A
+C        |`XPCSocket openUDP(const char *xpIP, unsigned short xpPort, unsigned short port)`
+MATLAB   |`[socket] = openUDP(xpHost, xpPort, port)`
+Java     |`XPlaneConnect(String xpHost, int xpPort, int port, int timeout)`
+Python   |`XPlaneConnect(xpHost = '127.0.0.1', xpPort = 49009, port = 0, timeout = 100)`
 
 ##### Parameters
-`port`/`port_number`: The port on which the client wants to receive data.
+`xpIP` (C): The IPV4 address of the machine running X-Plane in dotted quad notation.
 
-`xpIP`/`xplaneHost` (C, Java): The hostname of the X-Plane server.
+`xpHost`: The hostname of the machine running X-Plane. In MATLAB this parameter
+is optional, and will default to the local machine.
 
-`xpPort`/`xplanePort` (C, Java): The port on which the XPC plugin is listening.
+`xpPort`: The port on which the XPC plugin is listening. Usually 49007. In MATLAB
+this parameter is optional and will default to 49007.
+
+`port`: The port which will be used to send and receive data. This should usually
+be ommited or set to 0 to allow the operating system to automatically choose a
+port. In MATLAB this parameter is optional and will default to 0.
 
 `timeout` (Java): The period (in milliseconds) after which read attempts will fail.
 
@@ -23,35 +37,52 @@ C & MATLAB: A structure describing an opened socket.
 Java & Python: An initialized instance of the client.
 
 #### Exceptions
-Error Code|Exception|Description 
-----------|---------|-----------
--|SocketException|The incoming port could not be bound
--|UnknownHostException|The specified X-Plane host could not be resolved
+C Error Code|Java Exception|Python Error|Description 
+------------|--------------|------------|-----------
+-|SocketException||The incoming port could not be bound
+-|UnknownHostException||The specified X-Plane host could not be resolved
+
+In the C client, any error encountered at this point is considered to be fatal.
+The client will print an error message to stdout and exit.
 
 #### Example
 ##### C
 ```c
 #include "xplaneConnect.h"
-readfd = openUDP(49055, IP, PORT); //Open socket for receiving
-sendfd = openUDP(49077, IP, PORT); //Open socket for sending
-// Use sockets
-closeUDP(readfd);
-closeUDP(sendfd);
+
+// Open a connection to X-Plane
+XPCSocket sock = openUDP("127.0.0.1", 49007, 49008);
+// Or, let the client port be chosen automatically
+//XPCSocket sock = aopenUDP("127.0.0.1", 49007);
+
+// Use the client here
+
+// Close the connection when finished.
+closeUDP(sock);
 ```
 
 ##### MATLAB
 ```matlab
 import XPlaneConnect.*;
-Socket = openUDP(49005);
-% Use socket
-closeUDP(Socket);
+
+% Open the client
+socket = openUDP('127.0.0.1', 49007, 49008);
+% Or, open a client using the default parameters
+%socket = openUDP();
+
+% Use the client here
+
+% Close the client when finished.
+closeUDP(socket);
 ```
 
 ##### Java
-````java
+```java
 import gov.nasa.xpc.XPlaneConnect;
+
+// Open a connection to X-Plane by creating a new client.
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
-    // Use socket
-}
-````
+    // Use the client here
+} // Java automatically closes the connection at the end of the try block
+```

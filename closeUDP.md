@@ -1,23 +1,27 @@
-Closes an open socket, freeing all ports associated with the socket.
+Closes the specified connection and releases resources associated with it.
 
 #### Syntax
 Language | Signature
 ---------|-----------
-C|`closeUDP(struct xpcSocket socketNumber)`
-MATLAB|`function [socket] = closeUDP(socket)`
-Java|`public void close()`
-Python|N/A
+C        |`void closeUDP(XPCSocket sock)`
+MATLAB   |`closeUDP(socket)`
+Java     |`void close()`
+Python   |`close()`
 
 ##### Parameters
-`socketNumber`/`socket` (C, MATLAB): The socket to close.
+`sock`/`socket` (C, MATLAB): The socket to close.
 
 #### Remarks
-It is not strictly necessary to call `close` for Java clients, however not doing so will result in the inbound and outbound sockets used by the client remaining bound until the client object is garbage collected. Whenever possible, the Java client should follow the ["try with resources"](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) pattern.
+It is not strictly necessary to call `close` for the Java and Python clients,
+however not doing so will result in the socket used by the client remaining bound
+until the client object is garbage collected.
+
+Whenever possible, the Java client should follow the ["try with resources"](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) pattern.
 
 #### Exceptions
-Error Code|Exception|Description 
-----------|---------|-----------
-None||
+C Error Code|Java Exception|Python Error|Description 
+------------|--------------|------------|-----------
+None|||
 
 #### Example
 See [[openUDP]].

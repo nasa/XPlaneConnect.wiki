@@ -1,7 +1,5 @@
 Sets the specified dataref to the specified value.
 
-
-
 #### Syntax
 Language | Signature
 ---------|-----------
@@ -15,11 +13,12 @@ Python   |`setDREF(dref, value)`
 
 `dref`: The name of the dataref to set.
 
-`value` (C): An array in which to store the result.
+`value`: An array of values representing the data to set.
 
 `size` (C): The number of items in `value`.
 
-returns (C): A negative value if an error occurs, otherwise 0.
+##### Return value
+C: A negative value if an error occurs, otherwise 0.
 
 #### Remarks
 Dataref names and their associated data types can be found on the
@@ -61,12 +60,13 @@ setDREF(dref, value);
 ```
 
 ##### Java
-````java
+```java
 import gov.nasa.xpc.XPlaneConnect;
+
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     String dref = "sim/cockpit/switches/gear_handle_status";
     float[] value = [0.0F];
     xpc.setDREF(dref, value)
 }
-````
+```

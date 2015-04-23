@@ -17,13 +17,18 @@ Python   |`getDREFs(drefs)`
 
 `values` (C): A 2 dimensional array in which to store the result.
 
-`sizes` (C): The allocated size of each array in `values`. When `getDREFs` returns, each item in `sizes` will be set to the number of items actually written to the respective array in `values`, which will be less than or equal to the initial value of that item in `sizes`.
+`sizes` (C): The allocated size of each array in `values`. When `getDREFs`
+returns, each item in `sizes` will be set to the number of items actually written
+to the respective array in `values`, which will be less than or equal to the
+initial value of that item in `sizes`.
 
-`socket` (MATLAB): An optional reference to a socket opened with `openUDP` that should be used to send the command.
+`socket` (MATLAB): An optional reference to a socket opened with `openUDP` that
+should be used to send the command.
 
-returns (C): A negative value if an error occurs, otherwise 0.
+##### Return value
+C: A negative value if an error occurs, otherwise 0.
 
-returns: An array representing the dataref value. 
+All others: An array representing the dataref value.
 
 #### Remarks
 Dataref names and their associated data types can be found on the
@@ -76,6 +81,7 @@ result = getDREFs(DREFS);
 ##### Java
 ```java
 import gov.nasa.xpc.XPlaneConnect;
+
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     String[] drefs ={"sim/cockpit/switches/gear_handle_status", "sim/aircraft/parts/acf_gear_deploy"};

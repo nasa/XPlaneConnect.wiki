@@ -21,13 +21,14 @@ Python   |`sendPOSI(values, ac = 0)`
 7 elements. If less than 7 elements are specified or any elment is set to `-998`,
 those values will not be changed. The elements in `values` corespond to the
 following:
-*Latitude (deg)
-*Longitude (deg)
-*Altitude (m above MSL)
-*Roll (deg)
-*Pitch (deg)
-*True Heading (deg)
-*Gear (0=up, 1=down)
+
+  * Latitude (deg)
+  * Longitude (deg)
+  * Altitude (m above MSL)
+  * Roll (deg)
+  * Pitch (deg)
+  * True Heading (deg)
+  * Gear (0=up, 1=down)
 
 `size` (C): The number of elements in `values`.
 

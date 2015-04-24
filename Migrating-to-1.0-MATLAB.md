@@ -19,7 +19,7 @@ on how to fix your code to work with version 1.0 of the X-Plane Connect Toolbox.
 3. The `clearUDPBuffer` function has been removed.
  * This function is a hack that should not be necessary. If applying the fixed below causes problems, please openn an issue on GitHub or email us (christopher.a.teubert@nasa.gov or jason.w.watkins@nasa.gov) and we will work with you to resolve the issue.
  * Fix: Remove all calls to `clearUDPBuffer` from your code.
-4. Removed the `sendSTRU` function.
+4. The `sendSTRU` function has been removed.
  * This function is no longer used internally and is not directly related to the XPC toolbox.
  * If you desperately need this functionality, please email us and we will assist you in setting up an equivelent function that does not rely on XPC.
  * Fix: Remove all calls to `sendSTRU` from your code.

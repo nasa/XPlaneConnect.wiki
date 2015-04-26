@@ -6,7 +6,7 @@ Language | Signature
 C        |`int pauseSim(XPCSocket sock, char pause)`
 MATLAB   |`pauseSim( pause, socket )`
 Java     |`void pauseSim(boolean pause)`
-Python   |`pauseSim(pause)`
+Python   |`pauseSim(self, pause)`
 
 ##### Parameters
 sock (C): The socket used to send the command.
@@ -30,7 +30,7 @@ possible to raise or lower the landing gear while "paused".
 #### Exceptions
 Error Code|Exception|Description 
 ----------|---------|-----------
--1|IOException||The client is unable to send the command
+-1|IOException|OSError|The client is unable to send the command
 
 #### Examples
 ##### C

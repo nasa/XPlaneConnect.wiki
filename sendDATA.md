@@ -6,7 +6,7 @@ Language | Signature
 C        |`int sendDATA(XPCSocket sock, float data[][9], int rows)`
 MATLAB   |`sendDATA(data, socket)`
 Java     |`void sendDATA(float[][] data)`
-Python   |`readDATA()`
+Python   |`sendData(self, data)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
@@ -15,7 +15,7 @@ Python   |`readDATA()`
 should have 9 elements, the first of which is a row number in the range (0-134),
 and the rest of which are the values to set for that data row.
 
-`rows` (C): The number of rows in readDATA.
+`rows` (C): The number of rows in sendData.
 
 `socket` (MATLAB): An optional reference to a socket opened with `openUDP` that
 should be used to send the command.

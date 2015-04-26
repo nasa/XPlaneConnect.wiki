@@ -6,7 +6,7 @@ Language | Signature
 C        |`int setCONN(XPCSocket* sock, unsigned short port)`
 MATLAB   |`setConn(port, socket)`
 Java     |`void setCONN(int port))`
-Python   |`setCONN(port)`
+Python   |`setCONN(self, port)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
@@ -28,8 +28,8 @@ as a single continuous connection if `setCONN` is used.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|IOException||The client is unable to send the command
--2|IOException||The client is unable to read the response
+-1|IOException|OSError|The client is unable to send the command
+-2|IOException|OSError|The client is unable to read the response
 
 #### Examples
 ##### C

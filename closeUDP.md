@@ -6,7 +6,7 @@ Language | Signature
 C        |`void closeUDP(XPCSocket sock)`
 MATLAB   |`closeUDP(socket)`
 Java     |`void close()`
-Python   |`close()`
+Python   |`close(self)`
 
 ##### Parameters
 `sock`/`socket` (C, MATLAB): The socket to close.

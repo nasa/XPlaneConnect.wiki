@@ -7,7 +7,7 @@ The following functions are available on all clients except where otherwise note
 * [[pauseSim]]
 * [[getDREF]]
 * [[getDREFs]]
-* [[setDREF]]
+* [[sendDREF]]
 * [[readDATA]]
 * [[sendDATA]]
 * [[selectDATA]]

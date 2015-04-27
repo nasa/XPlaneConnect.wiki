@@ -9,7 +9,7 @@
 * [[pauseSim]]
 * [[getDREF]]
 * [[getDREFs]]
-* [[setDREF]]
+* [[sendDREF]]
 * [[readDATA]]
 * [[sendDATA]]
 * [[selectDATA]]

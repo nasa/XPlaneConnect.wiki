@@ -3,17 +3,17 @@ Sets the specified dataref to the specified value.
 #### Syntax
 Language | Signature
 ---------|-----------
-C        |`int sendDREF(XPCSocket sock, const char* dref, float value[], int size)`
-MATLAB   |`sendDREF( dref, value, socket )`
-Java     |`void sendDREF(String dref, float[] value)`
-Python   |`sendDREF(dref, value)`
+C        |`int sendDREF(XPCSocket sock, const char* dref, float values[], int size)`
+MATLAB   |`sendDREF( dref, values, socket )`
+Java     |`void sendDREF(String dref, float[] values)`
+Python   |`sendDREF(dref, values)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
 
 `dref`: The name of the dataref to set.
 
-`value`: An array of values representing the data to set.
+`values`: An array of values representing the data to set.
 
 `size` (C): The number of items in `value`.
 
@@ -30,9 +30,9 @@ data loss for most datarefs.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|Error||The length of dref is greater than 255 characters
--2|Error||There are more than 255 items in `value`
--3|IOException||The client is unable to send the command
+-1|Error|ValueError|The length of dref is greater than 255 characters
+-2|Error|ValueError|There are more than 255 items in `value`
+-3|IOException|OSError|The client is unable to send the command
 
 #### Examples
 ##### C

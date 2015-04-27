@@ -3,10 +3,10 @@ Sets the specified dataref to the specified value.
 #### Syntax
 Language | Signature
 ---------|-----------
-C        |`int setDREF(XPCSocket sock, const char* dref, float value[], int size)`
-MATLAB   |`setDREF( dref, value, socket )`
-Java     |`void setDREF(String dref, float[] value)`
-Python   |`setDREF(dref, value)`
+C        |`int sendDREF(XPCSocket sock, const char* dref, float value[], int size)`
+MATLAB   |`sendDREF( dref, value, socket )`
+Java     |`void sendDREF(String dref, float[] value)`
+Python   |`sendDREF(dref, value)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
@@ -44,7 +44,7 @@ XPCSocket sock = aopenUDP("127.0.0.1", 49007);
 // Set the status of the gear handle
 char* dref = "sim/cockpit/switches/gear_handle_status";
 float value = 0.0F;
-setDREF(sock, dref, &value, 1);
+sendDREF(sock, dref, &value, 1);
 
 closeUDP(sock);
 ```
@@ -56,7 +56,7 @@ import XPlaneConnect.*
 dref = {'sim/cockpit/switches/gear_handle_status'};
 value = [0.0];
 
-setDREF(dref, value);
+sendDREF(dref, value);
 ```
 
 ##### Java
@@ -67,6 +67,6 @@ try(XPlaneConnect xpc = new XPlaneConnect())
 {
     String dref = "sim/cockpit/switches/gear_handle_status";
     float[] value = [0.0F];
-    xpc.setDREF(dref, value)
+    xpc.sendDREF(dref, value)
 }
 ```

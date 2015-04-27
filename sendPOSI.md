@@ -12,7 +12,7 @@ Language | Signature
 C        |`int sendPOSI(XPCSocket sock, float values[], int size, char ac)`
 MATLAB   |`sendPOSI( posi, ac, socket )`
 Java     |`void sendPOSI(float[] values, int ac)`
-Python   |`sendPOSI(values, ac = 0)`
+Python   |`sendPOSI(self, values, ac = 0)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
@@ -43,9 +43,9 @@ C: A negative value if an error occurs, otherwise 0.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|IllegalArgumentException||The specified aircraft number is invalid
--2|IllegalArgumentException||The number of values specified is too large
--3|IOException||The client was unable to send the command
+-1|IllegalArgumentException|ValueError|The specified aircraft number is invalid
+-2|IllegalArgumentException|ValueError|The number of values specified is too large
+-3|IOException|OSError|The client was unable to send the command
 
 #### Examples
 ##### C

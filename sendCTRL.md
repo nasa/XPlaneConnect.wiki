@@ -12,7 +12,7 @@ Language | Signature
 C        |`int sendCTRL(XPCSocket sock, float values[], int size, char ac)`
 MATLAB   |`sendCTRL( values, ac, socket )`
 Java     |`void sendCTRL(float[] values, int ac)`
-Python   |`sendCTRL(values, ac = 0)`
+Python   |`sendCTRL(self, values, ac = 0)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.

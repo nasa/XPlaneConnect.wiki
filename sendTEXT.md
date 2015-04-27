@@ -6,7 +6,7 @@ Language | Signature
 C        |`int sendTEXT(XPCSocket sock, char* msg, int x, int y)`
 MATLAB   |`sendTEXT( msg, x, y, socket )`
 Java     |`void sendTEXT(String msg, int x, int y)`
-Python   |`sendTEXT(msg, x, y)`
+Python   |`sendTEXT(self, msg, x = -1, y = -1)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.

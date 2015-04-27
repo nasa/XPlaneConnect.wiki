@@ -9,7 +9,7 @@ Language | Signature
 C        |`int sendWYPT(XPCSocket sock, WYPT_OP op, float points[], int count)`
 MATLAB   |`sendWYPT( op, points, socket )`
 Java     |`void sendWYPT(WaypointOperation op, float[] points)`
-Python   |`sendWYPT(op, points)`
+Python   |`sendWYPT(self, op, points)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
@@ -40,10 +40,10 @@ deleted waypoints in the desired order.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|--||An invalid operation was specified
---|IllegalArgumentException||`points` did not have an even number of triples
--2|IllegalArgumentException||Too many points. Must be less than 256
--3|IOException||The client is unable to send the command
+-1|--|ValueError|An invalid operation was specified
+--|IllegalArgumentException|ValueError|`points` did not have an even number of triples
+-2|IllegalArgumentException|ValueError|Too many points. Must be less than 256
+-3|IOException|OSError|The client is unable to send the command
 
 #### Examples
 ##### C

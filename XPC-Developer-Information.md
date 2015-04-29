@@ -6,6 +6,13 @@ Quick Links:
 
 
 #Plugin Information
+
+**A Note on binaries**: We keep the binaries for the plugin in version control
+to keep track of all of them across platforms. However, it is very hard to keep
+all of the binaries in sync all of the time. Therefore, develoepers working on
+any branch other than `master` are advised to always build the plugin before use
+to ensure that the binary includes all of the latest changes.
+
 ##Components
 The following components make up the X-Plane Connect plugin. All components are
 written in C++. In general, there is a one-to-one correspondence between the

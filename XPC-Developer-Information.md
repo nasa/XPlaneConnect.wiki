@@ -1,3 +1,10 @@
+Quick Links:
+  [Plugin](#plugin-information) 
+| [Network](#network-information)
+| [Client](#client-information)
+| [Troubleshooting](#troubleshooting)
+
+
 #Plugin Information
 ##Components
 The following components make up the X-Plane Connect plugin. All components are written in C++. In general, there is a one-to-one correspondence between the components described below and a header file bearing the same name.
@@ -17,6 +24,11 @@ The messaging component handles commands sent to the plugin. The `Message` class
 ###[[UDPSocket]]
 The UDPScocket component is a thin wrapper around the platform networking API. Its primary purpose is to abstract cross-platform differences.
 
+
 #Network Information
 
+
 #Client Information
+
+
+#Troubleshooting

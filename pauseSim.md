@@ -5,13 +5,15 @@ Language | Signature
 ---------|-----------
 C        |`int pauseSim(XPCSocket sock, char pause)`
 MATLAB   |`pauseSim( pause, socket )`
-Java     |`void pauseSim(boolean pause)`
+Java     |`void pauseSim(boolean pause)` OR `void pauseSim(int pause)`
 Python   |`pauseSim(self, pause)`
 
 ##### Parameters
 sock (C): The socket used to send the command.
 
-pause: `true` (or `1`) to pause the simulation; `false` (or `0`) to resume.
+pause: `true` (or `1`) to pause the simulation; `false` (or `0`) to resume. As
+       of version 1.1, passing `2` will switch the pause state. That is, it will
+       unpause a paused sim, and pause an unpaused sim.
 
 `socket` (MATLAB): An optional reference to a socket opened with `openUDP` that
 should be used to send the command.
@@ -39,7 +41,7 @@ Error Code|Exception|Description
 
 sock = aopenUDP("127.0.0.1", 49007);
 pauseSim(sock, 1); // Pause simulation
-pauseSim(sock, 0); // Un-pause simulation
+pauseSim(sock, 0); // Unpause simulation
 
 closeUDP(sock);
 ```
@@ -48,8 +50,8 @@ closeUDP(sock);
 ```matlab
 import XPlaneConnect.*;
 
-pauseSim(1); // Pause simulation
-pauseSim(0); // Un-pause simulation
+pauseSim(1); % Pause simulation
+pauseSim(0); % Unpause simulation
 ```
 
 ##### Java
@@ -59,6 +61,6 @@ import gov.nasa.xpc.XPlaneConnect;
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     xpc.pauseSim(true); // Pause simulation
-    xpc.pauseSim(false); // Un-pause simulation
+    xpc.pauseSim(false); // Unpause simulation
 }
 ````

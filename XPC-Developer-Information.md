@@ -74,7 +74,11 @@ The UDPScocket component is a thin wrapper around the platform networking API.
 Its primary purpose is to abstract cross-platform differences.
 
 
-#Network Information
+#[[Network Information]]
+The X-Plane Connect network protocol is designed to extend the UDP data protocol
+provided by X-Plane. XPC's protocol is a strict superset of the X-Plane protocol.
+For detailed information about commands added by X-Plane Connect, see the
+[[Network Information]] page.
 
 
 #Client Information

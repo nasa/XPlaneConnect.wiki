@@ -105,7 +105,7 @@ C  |T  |R  |L  |-  |`e`|`a`|`r`|`t`|`g`|`f`|`ac`|`sb`
 
 `ac`: Aircraft number.
 
-`sb`: Speed brakes. Value should be in the range [0, 1].
+`sb`: Speed brakes. Value should be in the range [-0.5, 1.5].
 
 ##DATA
 **Summary**: Sets data rows.

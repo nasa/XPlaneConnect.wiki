@@ -4,6 +4,10 @@ Quick Links:
 | [Client](#client-information)
 | [Troubleshooting](#troubleshooting)
 
+#Development Focuses
+1. Usability: XPC should be very easy to use. Most users should be able to use the pre-compiled binaries. Users should be able to utilize the XPC Client with very little programming experience. Developers should limit the complexity of the functions and the number of functions.
+2. Compatibility: XPC should be compatible across many OSs (Windows, Mac, Linux), programming languages, and X-Plane Versions (9+). 
+3. Consistency: XPC Clients should be as consistent as possible across programming languages
 
 #Plugin Information
 

@@ -228,6 +228,19 @@ and disable drawing.
 
 `str`: The string itself.
 
+##VIEW
+**Summary**: Changes the camera mode in X-Plane
+
+**Format**:
+
+0  |1  |2  |3  |4  |5
+---|---|---|---|---|------
+C  |C  |C  |C  |x  |I32
+V  |I  |E  |W  |-  |`type`
+
+`type`: The type of the view to set. View types are enumerated
+[here](http://www.xsquawkbox.net/xpsdk/mediawiki/sim%252Fgraphics%252Fview%252Fview_type).
+
 ##WYPT
 **Summary**: Manipulates a sequence of waypoints drawn in the world.
 

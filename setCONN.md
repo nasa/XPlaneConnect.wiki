@@ -28,8 +28,8 @@ as a single continuous connection if `setCONN` is used.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|IOException|OSError|The client is unable to send the command
--2|IOException|OSError|The client is unable to read the response
+-1          |IOException   |OSError     |The client is unable to send the command
+-2          |IOException   |OSError     |The client is unable to read the response
 
 #### Examples
 ##### C
@@ -68,4 +68,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     // Change port to 49008
     xpc.setCONN(49008);
 }
+```
+
+##### Python
+```python
+import xpc;
+
+# Open a connection using the default port.
+with xpc.XPlaneConnect() as client:
+    # Change port to 49008
+    client.setCONN(49008)
 ```

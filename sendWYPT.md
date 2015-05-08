@@ -38,12 +38,12 @@ waypoints after the desired point in the sequence, and finally re-adding all
 deleted waypoints in the desired order.
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--1|--|ValueError|An invalid operation was specified
---|IllegalArgumentException|ValueError|`points` did not have an even number of triples
--2|IllegalArgumentException|ValueError|Too many points. Must be less than 256
--3|IOException|OSError|The client is unable to send the command
+C Error Code|Java Exception          |Python Error|Description 
+------------|------------------------|------------|-----------
+-1          |-                       |ValueError  |An invalid operation was specified
+-           |IllegalArgumentException|ValueError  |`points` did not have an even number of triples
+-2          |IllegalArgumentException|ValueError  |Too many points. Must be less than 256
+-3          |IOException             |OSError     |The client is unable to send the command
 
 #### Examples
 ##### C
@@ -77,4 +77,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     float points[] = { 37.524, -122.06899, 2500 };
     xpc.sendWYPT(WaypointOperation.Add, points);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    # Set a single waypoint over South San Francisco bay
+    points = [ 37.524, -122.06899, 2500]
+    client.sendWYPT(1, points)
 ```

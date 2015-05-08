@@ -1,4 +1,4 @@
-Sets control surface information on the specified aircraft.
+          Sets control surface information on the specified aircraft.
 
 In the C client, the `psendCTRL` function omits the `ac` parameter and sets
 the control information of the player aircraft.
@@ -40,11 +40,11 @@ should be used to send the command.
 C: A negative value if an error occurs, otherwise 0.
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--1|IllegalArgumentException||The specified aircraft number is invalid
--2|IllegalArgumentException||The number of values specified is too large
--3|IOException||The client was unable to send the command
+C Error Code|Java Exception          |Python Error|Description 
+------------|------------------------|------------|-----------
+-1          |IllegalArgumentException|ValueError  |The specified aircraft number is invalid
+-2          |IllegalArgumentException|ValueError  |The number of values specified is too large
+-3          |IOException             |OSError     |The client was unable to send the command
 
 #### Examples
 ##### C
@@ -79,4 +79,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     float values[] = {0.0F, 0.0F, 0.0F, 0.8F, 0.0F, 0.0F};
     xpc.sendCTRL(values, 0);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    # Set control surfaces for level flight
+    values = [0.0F, 0.0F, 0.0F, 0.8F, 0.0F, 0.0F]
+    client.sendCTRL(values)
 ```

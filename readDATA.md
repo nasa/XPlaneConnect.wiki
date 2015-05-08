@@ -32,7 +32,7 @@ This command is compatible with the built in X-Plane data format.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|IOException|OSError|The client is unable to read data.
+-1          |IOException   |OSError     |The client is unable to read data.
 
 #### Examples
 ##### C
@@ -64,4 +64,12 @@ try(XPlaneConnect xpc = new XPlaneConnect())
 {
     float[][] result = xpc.readDATA();
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    result = client.readDATA();
 ```

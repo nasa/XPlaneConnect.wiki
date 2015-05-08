@@ -37,10 +37,10 @@ C & MATLAB: A structure describing an opened socket.
 Java & Python: An initialized instance of the client.
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--|SocketException|OSError|The incoming port could not be bound
--|UnknownHostException|ValueError|The specified X-Plane host could not be resolved
+C Error Code|Java Exception      |Python Error|Description 
+------------|--------------------|------------|-----------
+-           |SocketException     |OSError     |The incoming port could not be bound
+-           |UnknownHostException|ValueError  |The specified X-Plane host could not be resolved
 
 In the C client, any error encountered at this point is considered to be fatal.
 The client will print an error message to stdout and exit.
@@ -85,4 +85,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
 {
     // Use the client here
 } // Java automatically closes the connection at the end of the try block
+```
+
+##### Python
+```python
+import xpc
+
+# Open a connection to X-Plane by creating a new client.
+with xpc.XPlaneConnect() as client:
+    # Use the client here
+# Python automatically closes the connection at the end of the with block.
 ```

@@ -30,9 +30,9 @@ other functions of the simulator will still function. For example, it is still
 possible to raise or lower the landing gear while "paused".
 
 #### Exceptions
-Error Code|Exception|Description 
-----------|---------|-----------
--1|IOException|OSError|The client is unable to send the command
+C Error Code|Java Exception|Python Error|Description 
+------------|--------------|------------|-----------
+-1          |IOException   |OSError     |The client is unable to send the command.
 
 #### Examples
 ##### C
@@ -55,7 +55,7 @@ pauseSim(0); % Unpause simulation
 ```
 
 ##### Java
-````java
+```java
 import gov.nasa.xpc.XPlaneConnect;
 
 try(XPlaneConnect xpc = new XPlaneConnect())
@@ -63,4 +63,13 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     xpc.pauseSim(true); // Pause simulation
     xpc.pauseSim(false); // Unpause simulation
 }
-````
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    client.pauseSim(true) # Pause simulation
+    client.pauseSim(false) # Unpause simulation
+```

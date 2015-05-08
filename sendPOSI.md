@@ -41,11 +41,11 @@ should be used to send the command.
 C: A negative value if an error occurs, otherwise 0.
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--1|IllegalArgumentException|ValueError|The specified aircraft number is invalid
--2|IllegalArgumentException|ValueError|The number of values specified is too large
--3|IOException|OSError|The client was unable to send the command
+C Error Code|Java Exception          |Python Error|Description 
+------------|------------------------|------------|-----------
+-1          |IllegalArgumentException|ValueError  |The specified aircraft number is invalid
+-2          |IllegalArgumentException|ValueError  |The number of values specified is too large
+-3          |IOException             |OSError     |The client was unable to send the command
 
 #### Examples
 ##### C
@@ -78,6 +78,16 @@ try(XPlaneConnect xpc = new XPlaneConnect())
 {
     // Set control surfaces for level flight
     float values[] = { 37.524F, -122.06899F, 2500, 0, 0, 0, 1 };
-    xpc.sendPOSI(sock, values, 7, 0);
+    xpc.sendPOSI(values, 0);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    # Set control surfaces for level flight
+    values = [37.524F, -122.06899F, 2500, 0, 0, 0, 1]
+    client.sendPOSI(values, 0)
 ```

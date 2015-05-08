@@ -27,11 +27,11 @@ C: A negative value if an error occurs, otherwise 0.
 This command is compatible with the built in X-Plane data format.
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--1|IllegalArgumentException||The number of rows is not in the range (1-134)
---|IllegalArgumentException||The size of a row in `data` is not 9
--2|IOException||The client is unable to send the command
+C Error Code|Java Exception          |Python Error|Description 
+------------|------------------------|------------|-----------
+-1          |IllegalArgumentException|ValueError  |The number of rows is not in the range (1-134)
+-           |IllegalArgumentException|ValueError  |The size of a row in `data` is not 9
+-2          |IOException             |OSError     |The client is unable to send the command
 
 #### Examples
 ##### C
@@ -74,4 +74,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
 
     xpc.sendDATA(data);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    # Set gear
+    data = [14, 1, -998, -998, -998, -998, -998, -998, -998]
+    client.sendDATA(data)
 ```

@@ -10,6 +10,7 @@
 * [[getDREF]]
 * [[getDREFs]]
 * [[sendDREF]]
+* [[sendDREFs]]
 * [[readDATA]]
 * [[sendDATA]]
 * [[selectDATA]]

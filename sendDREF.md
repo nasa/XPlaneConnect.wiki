@@ -30,9 +30,9 @@ data loss for most datarefs.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|Error|ValueError|The length of dref is greater than 255 characters
--2|Error|ValueError|There are more than 255 items in `value`
--3|IOException|OSError|The client is unable to send the command
+-1          |Error         |ValueError  |The length of dref is greater than 255 characters
+-2          |Error         |ValueError  |There are more than 255 items in `value`
+-3          |IOException   |OSError     |The client is unable to send the command
 
 #### Examples
 ##### C
@@ -66,7 +66,17 @@ import gov.nasa.xpc.XPlaneConnect;
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     String dref = "sim/cockpit/switches/gear_handle_status";
-    float[] value = [0.0F];
-    xpc.sendDREF(dref, value)
+    float[] value = {0.0F};
+    xpc.sendDREF(dref, value);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    dref = "sim/cockpit/switches/gear_handle_status"
+    value = [0.0F]
+    client.sendDREF(dref, value)
 ```

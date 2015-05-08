@@ -16,6 +16,7 @@
 * [[sendCTRL]]
 * [[sendPOSI]]
 * [[sendTEXT]]
+* [[sendVIEW]]
 * [[sendWYPT]]
 
 [[XPC Developer Information]]

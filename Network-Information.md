@@ -238,8 +238,7 @@ and disable drawing.
 C  |C  |C  |C  |x  |I32
 V  |I  |E  |W  |-  |`type`
 
-`type`: The type of the view to set. View types are enumerated
-[here](http://www.xsquawkbox.net/xpsdk/mediawiki/sim%252Fgraphics%252Fview%252Fview_type).
+`type`: The command key associated with the desired view.
 
 ##WYPT
 **Summary**: Manipulates a sequence of waypoints drawn in the world.

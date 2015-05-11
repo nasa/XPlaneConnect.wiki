@@ -45,6 +45,8 @@ The following components make up the X-Plane Connect plugin. All components are
 written in C++. In general, there is a one-to-one correspondence between the
 components described below and a header file bearing the same name.
 
+![Dependency Graph](https://nasa.github.io/XPlaneConnect/Dependencies.png)
+
 ###[[Data Manager]]
 The Data Manager component provides a wrapper around the XPLM data interface.
 This component provides two basic data interface mechanisms. The primary

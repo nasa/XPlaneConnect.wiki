@@ -52,13 +52,7 @@ Contains the core functions called by the plugin manager to interact with the
 plugin.
 
 ###[[Data Manager]]
-The Data Manager component provides a wrapper around the XPLM data interface.
-This component provides two basic data interface mechanisms. The primary
-mechanism is the `DREF` scoped enumeration that names commonly used X-Plane
-datarefs. The `DataManager` class provides methods to get and set the value of
-these datarefs in a strongly typed manner. Secondly, the `DataManager` class
-provides weakly typed methods to set arbitrary datarefs by name using floating
-point values.
+Provides a wrapper around the XPLM data interface.
 
 ###[[Drawing]]
 The Drawing component provides functionality for rendering graphics in the

@@ -55,9 +55,7 @@ plugin.
 Provides a wrapper around the XPLM data interface.
 
 ###[[Drawing]]
-The Drawing component provides functionality for rendering graphics in the
-X-Plane environment. Currently, this includes writing a single text string on
-the screen, and rendering a sequence of waypoints in the X-Plane world.
+Provides functionality for rendering graphics in the X-Plane environment.
 
 ###[[Log]]
 The Log component facilitates the logging of information about what the XPC

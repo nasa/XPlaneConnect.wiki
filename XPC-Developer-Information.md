@@ -47,6 +47,10 @@ components described below and a header file bearing the same name.
 
 ![Dependency Graph](https://nasa.github.io/XPlaneConnect/Dependencies.png)
 
+###[[XPCPlugin]]
+Contains the core functions called by the plugin manager to interact with the
+plugin.
+
 ###[[Data Manager]]
 The Data Manager component provides a wrapper around the XPLM data interface.
 This component provides two basic data interface mechanisms. The primary

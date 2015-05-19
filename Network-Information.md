@@ -48,8 +48,11 @@ All multi-byte fields are transmitted in little-endian byte order.
 | [CTRL](#ctrl)
 | [DATA](#data)
 | [DREF](#dref)
+| [GCTL](#getd)
 | [GETD](#getd)
+| [GPOS](#getd)
 | [POSI](#posi)
+| [RECD](#recd)
 | [RESP](#resp)
 | [SIMU](#simu)
 | [TEXT](#text)
@@ -86,7 +89,7 @@ C  |O  |N  |N  |-  |`port`
 
 **Format**:
 
-0  |1  |2  |3  |4  |5  |9  |13 |17 |21 |22 |26 |27
+0  |1  |2  |3  |4  |5  |9  |13 |17 |21 |22 |26  |27
 ---|---|---|---|---|---|---|---|---|---|---|----|---
 C  |C  |C  |C  |x  |F  |F  |F  |F  |B  |F  |B   |F
 C  |T  |R  |L  |-  |`e`|`a`|`r`|`t`|`g`|`f`|`ac`|`sb`
@@ -138,11 +141,25 @@ D  |R  |E  |F  |-  |`n`|`dref`|`m`|`v^1`|...|`v^m`
 
 `v^1 to v^m`: The values of the dataref.
 
+##GETC
+**Summary**: Sends a request to the plugin to get the control surface
+information for a specific plane. The plugin will respond with a `CTRL`
+packet.
+
+**Format**:
+
+0  |1  |2  |3  |4  |5  
+---|---|---|---|---|---
+C  |C  |C  |C  |x  |B  
+G  |C  |T  |L  |-  |`n`
+
+`n`: The aircraft number to get information for.
+
 ##GETD
-**Summary**: Gets the value of one or more datarefs. This command's structure is
-difficult to represent in tabular form, but is fairly straightforward in practice.
-In short, the command has the standard header, followed by the number of datarefs
-being requested, followed by the dataref names.
+**Summary**: Gets the value of one or more datarefs. This command's structure
+is difficult to represent in tabular form, but is fairly straightforward in
+practice. In short, the command has the standard header, followed by the
+number of datarefs being requested, followed by the dataref names.
 
 **Format**:
 
@@ -156,6 +173,19 @@ G  |E  |T  |D  |-  |`c`|`n^1`|`dref^1`|...    |...|`n^c`|`dref^c`
 `n^1 to n^c`: The length of each `dref`.
 
 `dref^1 to dref^c`: The name of each dataref.
+
+##GETP
+**Summary**: Sends a request to the plugin to get the position of a specific
+plane. The plugin will respond with a `POSI` packet.
+
+**Format**:
+
+0  |1  |2  |3  |4  |5  
+---|---|---|---|---|---
+C  |C  |C  |C  |x  |B  
+G  |P  |O  |S  |-  |`n`
+
+`n`: The aircraft number to get information for.
 
 ##POSI
 **Summary**: Sets the position and orientation of an aircraft
@@ -173,8 +203,23 @@ P  |O  |S  |I  |-  |`ac`|`lat`|`lon`|`el`|`r`|`p`|`h`|`g`
 `el`: Elevation (meters above sea level)
 `r`: Roll (degrees)
 `p`: Pitch (degrees)
+`r`: Roll (degrees)
 `h`: Heading (degrees)
 `g`: Gear (0 to retract, 1 to extend)
+
+##RECD
+**Summary**: Controls recording and playback of flight data.
+
+**Format**:
+
+0  |1  |2  |3  |4  |5   |6  |7
+---|---|---|---|---|----|---|-------
+C  |C  |C  |C  |x  |B   |B  |S
+R  |E  |C  |D  |-  |`op`|`n`|`fname`
+
+`op`: The operation to perform. 1 Starts recording, 2 starts playback, 3 stops.
+`n`: The length of `fname`
+`fname`: The path to the file to record to or play back from.
 
 ##RESP
 **Summary**: Returns value of one or more datarefs in response to the GETD

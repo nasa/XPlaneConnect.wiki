@@ -17,16 +17,16 @@ Python   |`sendPOSI(values, ac = 0)`
 ##### Parameters
 `sock` (C): The socket used to send the command.
 
-`values`: The position values to set. `values` is a array containing up to
-7 elements. If less than 7 elements are specified or any elment is set to `-998`,
-those values will not be changed. The elements in `values` corespond to the
-following:
+`values`: The position values to set. `values` is a array containing up to 7
+elements. If less than 7 elements are specified or any element is set to
+`-998`, those values will not be changed. The elements in `values` correspond
+to the following:
 
   * Latitude (deg)
   * Longitude (deg)
   * Altitude (m above MSL)
-  * Roll (deg)
   * Pitch (deg)
+  * Roll (deg)
   * True Heading (deg)
   * Gear (0=up, 1=down)
 

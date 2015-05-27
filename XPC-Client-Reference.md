@@ -15,3 +15,4 @@ The following functions are available on all clients except where otherwise note
 * [[sendPOSI]] - Sets position and orientation of a plane.
 * [[sendTEXT]] - Draws text on the screen.
 * [[sendWYPT]] - Draws waypoints in the world.
+* [[sendVIEW]] - Sets the X-Plane camera position.

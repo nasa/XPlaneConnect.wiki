@@ -17,6 +17,7 @@
 * [[sendPOSI]]
 * [[sendTEXT]]
 * [[sendWYPT]]
+* [[sendVIEW]]
 
 [[XPC Developer Information]]
 * [Plugin Information](https://github.com/nasa/XPlaneConnect/wiki/XPC-Developer-Information#plugin-information)

@@ -13,28 +13,35 @@ Python   |`sendVIEW(view)`
 ##### Parameters
 `sock` (C): The socket used to send the command.
 
-`view`: The desired camera view. The available views are given by the
-`VIEW_TYPE` enum in C, the `ViewType` enum in Java and MATLAB, and by
-constants defined in the `ViewType` class in Python.
+`view`: The view to set. In Python, the ViewType class provides named constants.
+The MATLAB client expects an instance from the Java `gov.nasa.xpc.ViewType` enum. 
 
-`socket` (MATLAB): An optional reference to a socket opened with `openUDP`
-that should be used to send the command.
+`socket` (MATLAB): An optional reference to a socket opened with `openUDP` that
+should be used to send the command.
 
 ##### Return value
 C: A negative value if an error occurs, otherwise 0.
 
+#### Remarks
+
+The current view can be checked using the `sim/graphics/view/view_type` dataref,
+however the value returned does not correspond to the command values used for
+this command.
+
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|--||An invalid view was specified
+-1          |--------------|ValueError  |The specified view is not valid.
+-3          |IOException   |OSError     |The client is unable to send the command
+
 
 #### Examples
 ##### C
 ```c
 #include "xplaneConnect.h"
-XPCSocket sock = openUDP(49077, IP, PORT);
+XPCSocket sock = openUDP(IP);
 
-// Set the camera to Chase
+// Set the view to the chase camera
 sendVIEW(sock, XPC_VIEW_CHASE);
 
 closeUDP(sock);
@@ -44,8 +51,8 @@ closeUDP(sock);
 ```matlab
 import XPlaneConnect.*;
 
-% Set the camera to Chase
-sendVIEW(ViewType.Chase)
+% Set the view to the chase camera
+sendVIEW(sock, gov.nasa.xpc.ViewType.Chase);
 ```
 
 ##### Java
@@ -54,16 +61,16 @@ import gov.nasa.xpc.XPlaneConnect;
 
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
-    // Set the camera to Chase
+    // Set the view to the chase camera
     xpc.sendVIEW(ViewType.Chase);
 }
 ```
 
 ##### Python
 ```python
-from xpc import XPlaneConnect
+import xpc
 
-with XPlaneConnect() as client:
-    # Set the camera to Chase
-    client.sendVIEW(ViewType.Chase)
+with xpc.XPlaneConnect() as client:
+    # Set the view to the chase camera
+    client.sendVIEW(xpc.ViewType.Chase)
 ```

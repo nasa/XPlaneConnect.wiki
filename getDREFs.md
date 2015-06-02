@@ -40,8 +40,8 @@ data loss for most datarefs.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|IOException||The client is unable to send the command
--2|IOException||The client is unable to read the response
+-1          |IOException   |OSError     |The client is unable to send the command
+-2          |IOException   |OSError     |The client is unable to read the response
 
 #### Examples
 ##### C
@@ -89,4 +89,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     System.out.print("The gear handle status is ");
     System.out.println(values[0][0]);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    drefs = ["sim/cockpit/switches/gear_handle_status", "sim/aircraft/parts/acf_gear_deploy"]
+    values = client.getDREFs(drefs)
+    print "The gear handle status is " + str(values[0][0])
 ```

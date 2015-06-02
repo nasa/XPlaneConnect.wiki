@@ -38,8 +38,8 @@ data loss for most datarefs.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
--1|IOException||The client is unable to send the command
--2|IOException||The client is unable to read the response
+-1          |IOException   |OSError     |The client is unable to send the command
+-2          |IOException   |OSError     |The client is unable to read the response
 
 #### Examples
 ##### C
@@ -67,6 +67,7 @@ closeUDP(sock);
 ##### Java
 ```java
 import gov.nasa.xpc.XPlaneConnect;
+
 try(XPlaneConnect xpc = new XPlaneConnect())
 {
     String dref = "sim/cockpit/switches/gear_handle_status";
@@ -74,4 +75,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     System.out.print("The gear handle status is ");
     System.out.println(value[0]);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    dref = "sim/cockpit/switches/gear_handle_status"
+    value = client.getDREF(dref)
+    print "The gear handle status is " + str(value[0])
 ```

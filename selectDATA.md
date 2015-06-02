@@ -17,7 +17,7 @@ should be used to send the command.
 #### Exceptions
 C Error Code|Java Exception|Python Error|Description 
 ------------|--------------|------------|-----------
---|IOException||The client is unable to send the command
+-           |IOException   |OSError     |The client is unable to send the command
 
 #### Examples
 #### MATLAB
@@ -37,4 +37,13 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     // Request that X-Plane export the gear status row
     xpc.selectDATA(new float[] {14});
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    # Request that X-Plane export the gear status row
+    client.selectDATA([14]);
 ```

@@ -6,7 +6,7 @@ Language | Signature
 C        |`int sendTEXT(XPCSocket sock, char* msg, int x, int y)`
 MATLAB   |`sendTEXT( msg, x, y, socket )`
 Java     |`void sendTEXT(String msg, int x, int y)`
-Python   |`sendTEXT(msg, x, y)`
+Python   |`sendTEXT(self, msg, x = -1, y = -1)`
 
 ##### Parameters
 `sock` (C): The socket used to send the command.
@@ -35,11 +35,11 @@ however only a single line break should be used. Windows style line breaks
 (i.e. `CRLF`/`\r\n`) will be rendered as two line breaks. 
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--1|--||The specified y coordinate is off the screen
--2|IllegalArgumentException|| The message is too long
--3|IOException||The client is unable to send the command
+C Error Code|Java Exception          |Python Error|Description 
+------------|------------------------|------------|-----------
+-1          |-                       |-           |The specified y coordinate is off the screen
+-2          |IllegalArgumentException|ValueError  |The message is too long
+-3          |IOException             |OSError     |The client is unable to send the command
 
 #### Examples
 ##### C
@@ -72,4 +72,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
     // edge of the screen and at the default height
     xpc.sendTEXT("Hello from Java", 100, -1);
 }
+```
+
+#### Python
+```python
+import xpc
+
+with xpc.XPlaneConnect() as client:
+    # Display 'Hello from Java' 100 pixels from the left
+    # edge of the screen and at the default height
+    client.sendTEXT("Hello from Python", 100, -1)
 ```

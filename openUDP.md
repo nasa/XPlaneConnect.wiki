@@ -14,22 +14,22 @@ Language | Signature
 C        |`XPCSocket openUDP(const char *xpIP, unsigned short xpPort, unsigned short port)`
 MATLAB   |`[socket] = openUDP(xpHost, xpPort, port)`
 Java     |`XPlaneConnect(String xpHost, int xpPort, int port, int timeout)`
-Python   |`XPlaneConnect(xpHost = '127.0.0.1', xpPort = 49009, port = 0, timeout = 100)`
+Python   |`XPlaneConnect(xpHost = 'localhost', xpPort = 49009, port = 0, timeout = 100)`
 
 ##### Parameters
 `xpIP` (C): The IPV4 address of the machine running X-Plane in dotted quad notation.
 
-`xpHost`: The hostname of the machine running X-Plane. In MATLAB this parameter
+`xpHost`: The hostname of the machine running X-Plane. In MATLAB and Python this parameter
 is optional, and will default to the local machine.
 
 `xpPort`: The port on which the XPC plugin is listening. Usually 49007. In MATLAB
-this parameter is optional and will default to 49007.
+and Python this parameter is optional and will default to 49007.
 
 `port`: The port which will be used to send and receive data. This should usually
 be ommited or set to 0 to allow the operating system to automatically choose a
-port. In MATLAB this parameter is optional and will default to 0.
+port. In MATLAB and Python this parameter is optional and will default to 0.
 
-`timeout` (Java): The period (in milliseconds) after which read attempts will fail.
+`timeout` (Java & Python): The period (in milliseconds) after which read attempts will fail.
 
 ##### Return value
 C & MATLAB: A structure describing an opened socket.
@@ -37,10 +37,10 @@ C & MATLAB: A structure describing an opened socket.
 Java & Python: An initialized instance of the client.
 
 #### Exceptions
-C Error Code|Java Exception|Python Error|Description 
-------------|--------------|------------|-----------
--|SocketException||The incoming port could not be bound
--|UnknownHostException||The specified X-Plane host could not be resolved
+C Error Code|Java Exception      |Python Error|Description 
+------------|--------------------|------------|-----------
+-           |SocketException     |OSError     |The incoming port could not be bound
+-           |UnknownHostException|ValueError  |The specified X-Plane host could not be resolved
 
 In the C client, any error encountered at this point is considered to be fatal.
 The client will print an error message to stdout and exit.
@@ -85,4 +85,14 @@ try(XPlaneConnect xpc = new XPlaneConnect())
 {
     // Use the client here
 } // Java automatically closes the connection at the end of the try block
+```
+
+##### Python
+```python
+import xpc
+
+# Open a connection to X-Plane by creating a new client.
+with xpc.XPlaneConnect() as client:
+    # Use the client here
+# Python automatically closes the connection at the end of the with block.
 ```

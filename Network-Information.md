@@ -105,7 +105,7 @@ C  |T  |R  |L  |-  |`e`|`a`|`r`|`t`|`g`|`f`|`ac`|`sb`
 
 `ac`: Aircraft number.
 
-`sb`: Speed brakes. Value should be in the range [0, 1].
+`sb`: Speed brakes. Value should be in the range [-0.5, 1.5].
 
 ##DATA
 **Summary**: Sets data rows.
@@ -227,6 +227,18 @@ S  |I  |M  |U  |-  |`x`|`y`|`n`|`str`
 and disable drawing.
 
 `str`: The string itself.
+
+##VIEW
+**Summary**: Changes the camera mode in X-Plane
+
+**Format**:
+
+0  |1  |2  |3  |4  |5
+---|---|---|---|---|------
+C  |C  |C  |C  |x  |I32
+V  |I  |E  |W  |-  |`type`
+
+`type`: The command key associated with the desired view.
 
 ##WYPT
 **Summary**: Manipulates a sequence of waypoints drawn in the world.

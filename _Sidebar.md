@@ -11,6 +11,7 @@
 * [[getDREFs]]
 * [[sendDREF]]
 * [[sendDREFs]]
+* [[sendPLAY]]
 * [[readDATA]]
 * [[sendDATA]]
 * [[selectDATA]]

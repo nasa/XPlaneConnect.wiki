@@ -51,6 +51,7 @@ All multi-byte fields are transmitted in little-endian byte order.
 | [GCTL](#getd)
 | [GETD](#getd)
 | [GPOS](#getd)
+| [PLAY](#play)
 | [POSI](#posi)
 | [RECD](#recd)
 | [RESP](#resp)
@@ -187,6 +188,20 @@ G  |P  |O  |S  |-  |`n`
 
 `n`: The aircraft number to get information for.
 
+##PLAY
+**Summary**: Controls the recording and replaying of playback files.
+
+**Format**:
+
+0  |1  |2  |3  |4  |5   |6    |7
+---|---|---|---|---|----|-----|-----
+C  |C  |C  |C  |x  |B   |B    |S
+P  |L  |A  |Y  |-  |`op`|`len`|`path`
+
+`op`: The operation to perform
+`len`: The length of `path`
+`path`: The location to save or read the playback file.
+
 ##POSI
 **Summary**: Sets the position and orientation of an aircraft
 
@@ -206,20 +221,6 @@ P  |O  |S  |I  |-  |`ac`|`lat`|`lon`|`el`|`r`|`p`|`h`|`g`
 `r`: Roll (degrees)
 `h`: Heading (degrees)
 `g`: Gear (0 to retract, 1 to extend)
-
-##RECD
-**Summary**: Controls recording and playback of flight data.
-
-**Format**:
-
-0  |1  |2  |3  |4  |5   |6  |7
----|---|---|---|---|----|---|-------
-C  |C  |C  |C  |x  |B   |B  |S
-R  |E  |C  |D  |-  |`op`|`n`|`fname`
-
-`op`: The operation to perform. 1 Starts recording, 2 starts playback, 3 stops.
-`n`: The length of `fname`
-`fname`: The path to the file to record to or play back from.
 
 ##RESP
 **Summary**: Returns value of one or more datarefs in response to the GETD

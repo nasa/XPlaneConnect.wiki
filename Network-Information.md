@@ -52,7 +52,6 @@ All multi-byte fields are transmitted in little-endian byte order.
 | [GETD](#getd)
 | [GETP](#getp)
 | [POSI](#posi)
-| [RECD](#recd)
 | [RESP](#resp)
 | [SIMU](#simu)
 | [TEXT](#text)

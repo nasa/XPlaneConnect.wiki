@@ -51,7 +51,6 @@ All multi-byte fields are transmitted in little-endian byte order.
 | [GETC](#getc)
 | [GETD](#getd)
 | [GETP](#getp)
-| [PLAY](#play)
 | [POSI](#posi)
 | [RECD](#recd)
 | [RESP](#resp)
@@ -152,7 +151,7 @@ packet.
 0  |1  |2  |3  |4  |5  
 ---|---|---|---|---|---
 C  |C  |C  |C  |x  |B  
-G  |C  |T  |L  |-  |`n`
+G  |E  |T  |C  |-  |`n`
 
 `n`: The aircraft number to get information for.
 
@@ -184,23 +183,9 @@ plane. The plugin will respond with a `POSI` packet.
 0  |1  |2  |3  |4  |5  
 ---|---|---|---|---|---
 C  |C  |C  |C  |x  |B  
-G  |P  |O  |S  |-  |`n`
+G  |E  |T  |P  |-  |`n`
 
 `n`: The aircraft number to get information for.
-
-##PLAY
-**Summary**: Controls the recording and replaying of playback files.
-
-**Format**:
-
-0  |1  |2  |3  |4  |5   |6    |7
----|---|---|---|---|----|-----|-----
-C  |C  |C  |C  |x  |B   |B    |S
-P  |L  |A  |Y  |-  |`op`|`len`|`path`
-
-`op`: The operation to perform
-`len`: The length of `path`
-`path`: The location to save or read the playback file.
 
 ##POSI
 **Summary**: Sets the position and orientation of an aircraft

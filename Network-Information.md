@@ -55,6 +55,7 @@ All multi-byte fields are transmitted in little-endian byte order.
 | [RESP](#resp)
 | [SIMU](#simu)
 | [TEXT](#text)
+| [VIEW](#view)
 | [WYPT](#wypt)
 
 ##CONF

@@ -25,7 +25,7 @@ following:
   * Latitudinal Stick [-1,1]
   * Longitudinal Stick [-1,1]
   * Rudder Pedals [-1, 1]
-  * Throttle [-1, 1]
+  * Throttle [0, 1]
   * Gear (0=up, 1=down)
   * Flaps [0, 1]
 

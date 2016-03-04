@@ -58,6 +58,50 @@ sendDREFs(sock, drefs, values, sizes, 2);
 closeUDP(sock);
 ```
 
+Thanks to @TurboTiger for the following expanded C++ example:
+
+```c++
+#include "xplaneConnect.h"
+
+const char* XPlane_IP = "127.0.0.1"; //IP address of PC running X-Plane
+XPCSocket sock = openUDP(XPlane_IP);
+
+int err;    //holds return code
+const char* drefs[] = { "sim/cockpit2/switches/landing_lights_on", "sim/cockpit2/switches/beacon_on" };
+float* values[2]; //A multidimensional array of values representing the data to set.
+
+for (int i = 0; i < 2; ++i)
+{
+    values[i] = (float*)malloc(4);
+}
+//The following may be used in place of the FOR loop above if desired
+//values[0] = (float*)malloc(1 * sizeof(float));
+//values[1] = (float*)malloc(1 * sizeof(float));
+
+//Note: with XPC, everything is sent as floats, even if X-Plane wants an int.
+values[0][0] = 0.0F; //turn off landing lights (1.0F = ON)
+values[1][0] = 0.0F; //turn off beacon (1.0F = ON)
+int sizes[] = { 1, 1 }; // The number of items in each row of "values"
+int count = 2; //The number of datarefs being sent
+
+err = sendDREFs(sock, drefs, values, sizes, count);
+
+switch (err)  //interpret return value (error code)
+{
+case -1:
+    std::cout << "\nERROR: Length of dref is greater than 255 characters." << "\n";
+    break;
+case -2:
+    std::cout << "\nERROR: There are more than 255 items in \"value\"." << "\n";
+    break;
+case -3:
+    std::cout << "\nERROR: XPC client unable to send command." << "\n";
+    break;
+case 0:
+    std::cout << "\nSUCCESS: XPC sent the specified datarefs." << "\n\n";
+}
+```
+
 #### MATLAB
 ```matlab
 import XPlaneConnect.*

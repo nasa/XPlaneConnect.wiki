@@ -3,7 +3,7 @@ Sets the specified datarefs to the specified values.
 #### Syntax
 Language | Signature
 ---------|-----------
-C        |`int sendDREFs(XPCSocket sock, const char* drefs[], float* values[], int sizes[])`
+C        |`int sendDREFs(XPCSocket sock, const char* drefs[], float* values[], int sizes[], int count)`
 MATLAB   |`sendDREFs(drefs, values, socket)`
 Java     |`void sendDREFs(String[] drefs, float[][] values)`
 Python   |`sendDREFs(drefs, values)`
@@ -16,6 +16,8 @@ Python   |`sendDREFs(drefs, values)`
 `values`: A multidimensional array of values representing the data to set.
 
 `sizes` (C): The number of items in each row of `values`.
+
+`count` (C): The number of datarefs being sent.
 
 ##### Return value
 C: A negative value if an error occurs, otherwise 0.
@@ -42,16 +44,16 @@ C Error Code|Java Exception|Python Error|Description
 XPCSocket sock = aopenUDP("127.0.0.1", 49007);
 
 // Set the status of the gear handle
-char* drefs[] = {"sim/cockpit/switches/gear_handle_status", "sim/aircraft/parts/acf_gear_deploy"};
+const char* drefs[] = {"sim/cockpit/switches/gear_handle_status", "sim/aircraft/parts/acf_gear_deploy"};
 float* values[2];
 for(int i = 0; i < 2; ++i)
 {
-	values[i] = (float*)malloc(4)
+	values[i] = (float*)malloc(4);
 }
 values[0][0] = 1.0F;
-values[0][0] = 1.0F;
+values[1][0] = 1.0F;
 int sizes[] = {1, 1};
-sendDREFs(sock, drefs, values, sizes);
+sendDREFs(sock, drefs, values, sizes, 2);
 
 closeUDP(sock);
 ```

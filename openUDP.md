@@ -2,8 +2,8 @@ Sets up a new connection to an X-Plane Connect plugin running in X-Plane. In
 object oriented languages (currently Java and Python), the constructor for the
 client object takes the place of this function.
 
-In C, the `aopenUDP` function drops the `port` parameter and automatically
-selects the port instead. It is otherwise identical to this function.
+In C, the `openUDP` function drops both port parameters and automatically
+selects the ports instead. It is otherwise identical to the `aopenUDP` function.
 
 In Java, Several overloads of the constructor are available. Only the most
 detailed version is represented here.
@@ -11,7 +11,7 @@ detailed version is represented here.
 #### Syntax
 Language | Signature
 ---------|-----------
-C        |`XPCSocket openUDP(const char *xpIP, unsigned short xpPort, unsigned short port)`
+C        |`XPCSocket aopenUDP(const char *xpIP, unsigned short xpPort, unsigned short port)`
 MATLAB   |`[socket] = openUDP(xpHost, xpPort, port)`
 Java     |`XPlaneConnect(String xpHost, int xpPort, int port, int timeout)`
 Python   |`XPlaneConnect(xpHost = 'localhost', xpPort = 49009, port = 0, timeout = 100)`

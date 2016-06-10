@@ -3,7 +3,7 @@ object oriented languages (currently Java and Python), the constructor for the
 client object takes the place of this function.
 
 In C, the `aopenUDP` function drops the `port` parameter and automatically
-selects the port isntead. It is otherwise identical to this function.
+selects the port instead. It is otherwise identical to this function.
 
 In Java, Several overloads of the constructor are available. Only the most
 detailed version is represented here.

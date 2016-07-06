@@ -12,7 +12,7 @@ detailed version is represented here.
 Language | Signature
 ---------|-----------
 C        |`XPCSocket aopenUDP(const char *xpIP, unsigned short xpPort, unsigned short port)`
-MATLAB   |`[socket] = openUDP(xpHost, xpPort, port)`
+MATLAB   |`[socket] = openUDP(xpHost, xpPort, port, timeout)`
 Java     |`XPlaneConnect(String xpHost, int xpPort, int port, int timeout)`
 Python   |`XPlaneConnect(xpHost = 'localhost', xpPort = 49009, port = 0, timeout = 100)`
 

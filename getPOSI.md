@@ -1,4 +1,4 @@
-Get position information for an aircraft.
+Get position information for an aircraft. Position is returned in the following order: [Lat, Lon, Alt, Pitch, Roll, Yaw, Gear]
 
 #### Syntax
 Language | Signature

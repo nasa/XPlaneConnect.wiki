@@ -8,7 +8,7 @@ over the network. For more information about the commands themselves, there is
 usually an obvious one-to-one mapping between these datagrams and commands
 described in the [[XPC Client Reference]].
 
-#Format
+# Format
 
 The following section describes commands using the following format:
 
@@ -33,16 +33,16 @@ F     |32-bit float
 D     |64-bit float
 S     |ASCII string
 
-####Strings
+#### Strings
 ASCII strings are always preceded by a single byte indicating their length.
 Strings are not null terminated.
 
-####Byte Order
+#### Byte Order
 All multi-byte fields are transmitted in little-endian byte order.
 
-#Commands
+# Commands
 
-###Quick Nav
+### Quick Nav
   [CONF](#conf)
 | [CONN](#conn)
 | [CTRL](#ctrl)
@@ -58,7 +58,7 @@ All multi-byte fields are transmitted in little-endian byte order.
 | [VIEW](#view)
 | [WYPT](#wypt)
 
-##CONF
+## CONF
 **Summary**: Sent in response to the [CONN](#conn) command on the new port.
 
 **Format**:
@@ -72,7 +72,7 @@ C  |O  |N  |F  |-  |`id`
 client anywhere else, it is not actually useful. It is kept for legacy
 compatibility.
 
-##CONN
+## CONN
 **Summary**: Sets the port used to send data back to the sending client.
 
 **Format**:
@@ -84,7 +84,7 @@ C  |O  |N  |N  |-  |`port`
 
 `port`: The port on which future data will be sent.
 
-##CTRL
+## CTRL
 **Summary**: Sets the control surfaces of the specified aircraft.
 
 **Format**:
@@ -110,7 +110,7 @@ C  |T  |R  |L  |-  |`e`|`a`|`r`|`t`|`g`|`f`|`ac`|`sb`
 
 `sb`: Speed brakes. Value should be in the range [-0.5, 1.5].
 
-##DATA
+## DATA
 **Summary**: Sets data rows.
 
 **Format**:
@@ -123,7 +123,7 @@ D  |A  |T  |A  |-  |`r1`|`v1^1`|...|`v1^8`|...|
 The `DATA` command consists of any number of rows. No length byte is used; the
 length is determined by dividing the packet length by 36 instead.
 
-##DREF
+## DREF
 **Summary**: Sets the value of an X-Plane dataref.
 
 **Format**:
@@ -141,7 +141,7 @@ D  |R  |E  |F  |-  |`n`|`dref`|`m`|`v^1`|...|`v^m`
 
 `v^1 to v^m`: The values of the dataref.
 
-##GETC
+## GETC
 **Summary**: Sends a request to the plugin to get the control surface
 information for a specific plane. The plugin will respond with a `CTRL`
 packet.
@@ -155,7 +155,7 @@ G  |E  |T  |C  |-  |`n`
 
 `n`: The aircraft number to get information for.
 
-##GETD
+## GETD
 **Summary**: Gets the value of one or more datarefs. This command's structure
 is difficult to represent in tabular form, but is fairly straightforward in
 practice. In short, the command has the standard header, followed by the
@@ -174,7 +174,7 @@ G  |E  |T  |D  |-  |`c`|`n^1`|`dref^1`|...    |...|`n^c`|`dref^c`
 
 `dref^1 to dref^c`: The name of each dataref.
 
-##GETP
+## GETP
 **Summary**: Sends a request to the plugin to get the position of a specific
 plane. The plugin will respond with a `POSI` packet.
 
@@ -187,7 +187,7 @@ G  |E  |T  |P  |-  |`n`
 
 `n`: The aircraft number to get information for.
 
-##POSI
+## POSI
 **Summary**: Sets the position and orientation of an aircraft
 
 **Format**:
@@ -207,7 +207,7 @@ P  |O  |S  |I  |-  |`ac`|`lat`|`lon`|`el`|`r`|`p`|`h`|`g`
 `h`: Heading (degrees)
 `g`: Gear (0 to retract, 1 to extend)
 
-##RESP
+## RESP
 **Summary**: Returns value of one or more datarefs in response to the GETD
 command. This command's structure is difficult to represent in tabular form, but
 is fairly straightforward in practice. In short, the command has the standard
@@ -228,7 +228,7 @@ G  |E  |T  |D  |-  |`c`|`n^1`|`data^1`|...
 `data^1 to data^c`: The result for each data ref. Values are always float, even
 if the actual type of the dataref is `int` or `double`.
 
-##SIMU
+## SIMU
 **Summary**: Enables or disables the physics simulation in X-Plane.
 
 **Format**:
@@ -240,7 +240,7 @@ S  |I  |M  |U  |-  |`op`
 
 `op`: The operation to perform. 0 disables physics, 1 enables, and 2 toggles.
 
-##TEXT
+## TEXT
 **Summary**: Sends a string to be drawn on the screen.
 
 **Format**:
@@ -259,7 +259,7 @@ and disable drawing.
 
 `str`: The string itself.
 
-##VIEW
+## VIEW
 **Summary**: Changes the camera mode in X-Plane
 
 **Format**:
@@ -271,7 +271,7 @@ V  |I  |E  |W  |-  |`type`
 
 `type`: The command key associated with the desired view.
 
-##WYPT
+## WYPT
 **Summary**: Manipulates a sequence of waypoints drawn in the world.
 
 **Format**:

@@ -1,4 +1,6 @@
-Gets the value of an X-Plane dataref.
+Gets the value of a single X-Plane dataref.
+
+**IMPORTANT**: If you are looking to request multiple data refs, please use [[getDREFs]]. Using getDREF in a loop with multiple DREFs can cause the results to be mixed between (i.e., request B could receive the result of request A)
 
 #### Syntax
 Language | Signature

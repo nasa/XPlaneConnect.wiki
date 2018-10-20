@@ -34,7 +34,7 @@ Please report any issues on the issue tracker.
 An XCode project is provided. As with Windows, the expectation is that this
 should "just work".
 
-###Linux
+### Linux
 The linux build environment is currently the least developed. Contributions
 streamlining the process described below would be greatly appreciated.x
 

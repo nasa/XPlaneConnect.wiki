@@ -19,7 +19,7 @@ Quick Links:
 **A Note on binaries**: We keep the binaries for the plugin in version
 control to keep track of all of them across platforms. However, it is very
 hard to keep all of the binaries in sync all of the time. Therefore,
-develoepers working on any branch other than `master` are advised to always
+developers working on any branch other than `master` are advised to always
 build the plugin before use to ensure that the binary includes all of the
 latest changes.
 

@@ -4,7 +4,7 @@ Quick Links:
 | [Client](#client-information)
 | [Troubleshooting](#troubleshooting)
 
-#Development Focuses
+# Development Focuses
 1. **Usability**: XPC should be very easy to use. Most users should be able
    to use the pre-compiled binaries. Users should be able to utilize the XPC
    Client with very little programming experience. Developers should limit
@@ -14,7 +14,7 @@ Quick Links:
 3. **Consistency**: XPC Clients should be as consistent as possible across
    programming languages
 
-#Plugin Information
+# Plugin Information
 
 **A Note on binaries**: We keep the binaries for the plugin in version
 control to keep track of all of them across platforms. However, it is very
@@ -23,14 +23,14 @@ developers working on any branch other than `master` are advised to always
 build the plugin before use to ensure that the binary includes all of the
 latest changes.
 
-##Building the Plugin
+## Building the Plugin
 
-###Windows
+### Windows
 A Visual Studio solution is provided in the `xpcPlugin/xpcPlugin` folder. The
 plugin has very few external dependencies, so it should build out of the box.
 Please report any issues on the issue tracker.
 
-###Mac
+### Mac
 An XCode project is provided. As with Windows, the expectation is that this
 should "just work".
 
@@ -47,24 +47,24 @@ streamlining the process described below would be greatly appreciated.x
 6. Copy the resulting `xpc64.xpl` to `xpcPlugin/XPlaneConnect/64/lin.xpl`
 
 
-##Components
+## Components
 The following components make up the X-Plane Connect plugin. All components
 are written in C++. In general, there is a one-to-one correspondence between
 the components described below and a header file bearing the same name.
 
 ![Dependency Graph](https://nasa.github.io/XPlaneConnect/Dependencies.png)
 
-###[[XPCPlugin]]
+### [[XPCPlugin]]
 Contains the core functions called by the plugin manager to interact with the
 plugin.
 
-###[[Data Manager]]
+### [[Data Manager]]
 Provides a wrapper around the XPLM data interface.
 
-###[[Drawing]]
+### [[Drawing]]
 Provides functionality for rendering graphics in the X-Plane environment.
 
-###[[Log]]
+### [[Log]]
 Provides functionality for logging various levels of information about the
 plugin's operation to a file.
 
@@ -75,28 +75,28 @@ class contains the core functionality of the plugin. It contains methods to
 operate on commands, and logic to dispatch incoming messages to the appropriate
 handler.
 
-###[[UDPSocket]]
+### [[UDPSocket]]
 The UDPScocket component is a thin wrapper around the platform networking API.
 Its primary purpose is to abstract cross-platform differences.
 
 
-#[[Network Information]]
+# [[Network Information]]
 The X-Plane Connect network protocol is designed to extend the UDP data protocol
 provided by X-Plane. XPC's protocol is a strict superset of the X-Plane protocol.
 For detailed information about commands added by X-Plane Connect, see the
 [[Network Information]] page.
 
 
-#Client Information
+# Client Information
 
 
-#Troubleshooting
+# Troubleshooting
 The following topics have been identified as frequent obstacles to correct
 operation of the XPC plugin. If you are having an issue that is not covered here,
 or if the troubleshooting steps listed here do not resolve your issue, please
 let us know by [opening an issue](https://github.com/nasa/XPlaneConnect/issues/new).
 
-###Failing to read data
+### Failing to read data
 By default, the XPC clients all set a read timeout of 100ms. This timeout
 should work well for systems where the client and plugin are running on the same
 machine, but it may be too aggressive for systems where the client is running

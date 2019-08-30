@@ -248,7 +248,7 @@ S  |I  |M  |U  |-  |`op`
 0  |1  |2  |3  |4  |5  |9  |13 |14
 ---|---|---|---|---|---|---|---|-----
 C  |C  |C  |C  |x  |I32|I32|B  |S
-S  |I  |M  |U  |-  |`x`|`y`|`n`|`str`
+T  |E  |X  |T  |-  |`x`|`y`|`n`|`str`
 
 `x`: The x coordinate where the string will be drawn.
 

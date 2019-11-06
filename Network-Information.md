@@ -287,3 +287,49 @@ W  |Y  |P  |T  |-  |`op`|`n`|`v^1`|...|`v^3n`
 
 `v^1 to v^3n`: Values representing each point. Each triplet in this sequence is
 treated as a (lat, lon, alt) point.
+
+##GETT
+**Summary**: Request terrain information at AC location or specified coordinates
+
+**Format**:
+
+0  |1  |2  |3  |4  |5   |6-13 |14-21 |22-29
+---|---|---|---|---|----|-----|------|------
+C  |C  |C  |C  |x  |B   |D    |D     |D
+G  |E  |T  |T  |-  |`ac`|`lat`|`lng` |`alt`
+
+`ac`: Aircraft number
+
+`lat`: The latitude of the point to probe, or `-998` to probe the aircraft's current location.
+
+`lng`: The longitude of the point to probe, or `-998` to probe the aircraft's current location.
+
+`alt`: The altitude of the point to probe. Note that the altitude must be *below* the terrain height.
+
+##TERR
+**Summary**: Response to a `GETT` query
+
+**Format**:
+
+0  |1  |2  |3  |4  |5   |6-13 |14-21 |22-29 |30-33 |34-37 |38-41 |42-45 |46-49
+---|---|---|---|---|----|-----|------|------|------|------|------|------|-----
+C  |C  |C  |C  |x  |B   |D    |D     |D     |F     |F     |F     |F     |F
+T  |E  |R  |R  |-  |`ac`|`lat`|`lng` |`alt` |`nx`  |`ny`  |`nz`  |`wet` | `status`
+
+`ac`: Aircraft number
+
+`lat`: Probe latitude. Either the value given to `GETT` or the current aircraft latitude.
+
+`lng`: Probe longitude. Either the value given to `GETT` or the current aircraft latitude.
+
+`alt`: Terrain height above msl at the coordinates specified by (`lat`, `lng`).
+
+`nx`: Terrain normal X.
+
+`ny`: Terrain normal Y.
+
+`nz`: Terrain normal Z.
+
+`wet`: `0.0` if the terrain above the point is dry land.
+
+`status`: Terrain probe status.

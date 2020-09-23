@@ -274,6 +274,8 @@ V  |I  |E  |W  |-  |`type`
 ## WYPT
 **Summary**: Manipulates a sequence of waypoints drawn in the world.
 
+NOTE: This command relies on OpenGL. It will not work if using Vulkan.
+
 **Format**:
 
 0  |1  |2  |3  |4  |5   |6  |7    |...|6+4(3n-1)

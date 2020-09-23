@@ -1,3 +1,5 @@
+NOTE: This command relies on OpenGL. It will not work if using Vulkan in newer versions of X-Plane that support it.
+
 Adds, removes, or clears waypoints. Waypoints are three dimensional points on or
 above the Earth's surface that are represented visually in the simulator. Each
 point consists of a latitude and longitude expressed in fractional degrees and

@@ -194,13 +194,13 @@ G  |E  |T  |P  |-  |`n`
 
 0  |1  |2  |3  |4  |5   |6    |10   |14  |18 |22 |26 |30
 ---|---|---|---|---|----|-----|-----|----|---|---|---|---
-C  |C  |C  |C  |x  |B   |F    |F    |F   |F  |F  |F  |F
-P  |O  |S  |I  |-  |`ac`|`lat`|`lon`|`el`|`r`|`p`|`h`|`g`
+C  |C  |C  |C  |x  |B   |D    |D    |F   |F  |F  |F  |F
+P  |O  |S  |I  |-  |`ac`|`lat`|`lon`|`asl`|`r`|`p`|`h`|`g`
 
 `ac`: Aircraft number.
 `lat`: Latitude
 `lon`: Longitude
-`el`: Elevation (meters above sea level)
+`asl`: Altitude (meters above sea level)
 `r`: Roll (degrees)
 `p`: Pitch (degrees)
 `r`: Roll (degrees)

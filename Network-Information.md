@@ -43,11 +43,14 @@ All multi-byte fields are transmitted in little-endian byte order.
 # Commands
 
 ### Quick Nav
-  [CONF](#conf)
+  [BCOM](#bcom)
+| [CONF](#conf)
+| [COMM](#comm)
 | [CONN](#conn)
 | [CTRL](#ctrl)
 | [DATA](#data)
 | [DREF](#dref)
+| [ECOM](#ecom)
 | [GETC](#getc)
 | [GETD](#getd)
 | [GETP](#getp)
@@ -71,6 +74,45 @@ C  |O  |N  |F  |-  |`id`
 `id`: The internal id of the client. Because this value is not exposed to the
 client anywhere else, it is not actually useful. It is kept for legacy
 compatibility.
+
+## COMM
+**Summary**: Executes a momentary X-Plane command.
+
+**Format**:
+
+0  |1  |2  |3  |4  |5  |6
+---|---|---|---|---|---|----
+C  |C  |C  |C  |x  |B  |S
+C  |O  |M  |M  |-  |`n`|`cmd`
+
+`n`: The length of cmd.
+
+`cmd`: The name of the command to execute.
+
+## BCOM
+**Summary**: Begins an X-Plane command.
+**Format**:
+0  |1  |2  |3  |4  |5  |6
+---|---|---|---|---|---|----
+C  |C  |C  |C  |x  |B  |S
+B  |C  |O  |M  |-  |`n`|`cmd`
+
+`n`: The length of cmd.
+
+`cmd`: The name of the command to begin executing.
+
+## ECOM
+**Summary**: Ends an X-Plane command.
+
+**Format**:
+0  |1  |2  |3  |4  |5  |6
+---|---|---|---|---|---|----
+C  |C  |C  |C  |x  |B  |S
+E  |C  |O  |M  |-  |`n`|`cmd`
+
+`n`: The length of cmd.
+
+`cmd`: The name of the command to stop executing.
 
 ## CONN
 **Summary**: Sets the port used to send data back to the sending client.
